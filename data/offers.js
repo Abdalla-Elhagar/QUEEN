@@ -34,7 +34,7 @@ const OFFERS = [
     description: "هوت شوكليت غنية في كوب كوين",
     items: [{ productId: "hot-chocolate", qty: 1 }], // TODO
     offerPrice: 45,
-    images: ["images/offers/hot-chocolate.jpg"],
+    images: ["img/productsImg/hot13.jpeg"],
     buttonText: "أضف العرض للسلة",
     validDay: 1,
     endsAt: "01:00",
