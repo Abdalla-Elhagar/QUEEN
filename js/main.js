@@ -82,8 +82,8 @@ let modalProductOptions = {};
 const productHasVariants = (product) =>
   Boolean(
     product &&
-      ((Array.isArray(product.sizes) && product.sizes.length) ||
-        (Array.isArray(product.options) && product.options.length)),
+    ((Array.isArray(product.sizes) && product.sizes.length) ||
+      (Array.isArray(product.options) && product.options.length)),
   );
 const updateProductVariantState = () => {
   const product = modalProduct;
@@ -122,9 +122,9 @@ const updateProductVariantState = () => {
     variantKey:
       !modalProductIsOffer && productHasVariants(product)
         ? JSON.stringify({
-            size: size ? size.id : "",
-            options: options.map(({ id, choice }) => [id, choice]),
-          })
+          size: size ? size.id : "",
+          options: options.map(({ id, choice }) => [id, choice]),
+        })
         : undefined,
     variantOptions: options.filter((option) => option.choice),
   };
@@ -145,13 +145,13 @@ const renderProductVariants = (product, showVariants) => {
   variants.innerHTML = [
     ...(product.sizes && product.sizes.length
       ? [
-          `<fieldset class="product-modal-variant-group"><legend>${escapeHtml(product.sizeLabel || "الحجم")}</legend><div class="product-modal-variant-choices">${product.sizes
-            .map(
-              (size, index) =>
-                `<label><input type="radio" name="product-size" data-product-size="${index}" ${index === 0 ? "checked" : ""}><span>${escapeHtml(size.label)} <small>${size.price} ج.م</small></span></label>`,
-            )
-            .join("")}</div></fieldset>`,
-        ]
+        `<fieldset class="product-modal-variant-group"><legend>${escapeHtml(product.sizeLabel || "الحجم")}</legend><div class="product-modal-variant-choices">${product.sizes
+          .map(
+            (size, index) =>
+              `<label><input type="radio" name="product-size" data-product-size="${index}" ${index === 0 ? "checked" : ""}><span>${escapeHtml(size.label)} <small>${size.price} ج.م</small></span></label>`,
+          )
+          .join("")}</div></fieldset>`,
+      ]
       : []),
     ...(product.options || []).map(
       (option, optionIndex) =>
@@ -748,7 +748,7 @@ function menu(type) {
           categoryScrollArea.classList.add("is-dragging");
           try {
             categoryScrollArea.setPointerCapture(pointerId);
-          } catch (err) {}
+          } catch (err) { }
         }
         // السحب يمين = الشريط يتحرك يمين، والعكس
         categoryOffset = wrapCategoryOffset(startOffset + dx);
@@ -1028,77 +1028,76 @@ function bundleOfferSliderMarkup(offers) {
         <div class="offer-slider-viewport">
           <div class="offer-slider-track" dir="ltr">
             ${offers
-              .map((offer, index) => {
-                const imageSources =
-                  Array.isArray(offer.images) && offer.images.length
-                    ? offer.images
-                    : [
-                        ...offer.items.map((item) => item.product.image),
-                        ...offer.choiceOptions.map(
-                          (item) => item.product.image,
-                        ),
-                      ];
-                const images = imageSources
-                  .map((source, imageIndex) => {
-                    const itemName =
-                      offer.items[imageIndex] &&
-                      offer.items[imageIndex].product.name;
-                    const choiceName =
-                      offer.choiceOptions[imageIndex - offer.items.length] &&
-                      offer.choiceOptions[
-                        imageIndex - offer.items.length
-                      ].label;
-                    return `<div class="offer-slide-image"><img src="${escapeHtml(img(source))}" alt="${escapeHtml(itemName || choiceName || offer.title)}" loading="${index ? "lazy" : "eager"}" draggable="false"><span class="offer-slide-image-fallback" aria-hidden="true" hidden>✦</span></div>${
-                      imageIndex < imageSources.length - 1
-                        ? '<span class="offer-slide-plus" aria-hidden="true">+</span>'
-                        : ""
-                    }`;
-                  })
-                  .join("");
-                const dayAvailable =
-                  !ENFORCE_OFFER_DAY || new Date().getDay() === offer.validDay;
-                const validDay = EVENT_DAYS.find(
-                  ({ day }) => day === offer.validDay,
-                );
-                const validDayName =
-                  offer.validDay === 1
-                    ? "الاثنين"
-                    : validDay
-                      ? validDay.name
-                      : "الاثنين";
-                const buttonText = dayAvailable
-                  ? offer.buttonText || "أضف العرض للسلة"
-                  : `العرض ده متاح يوم ${validDayName} فقط`;
-                const priceState = bundleOfferPriceState(offer, [], 0);
-                const choicesMarkup = offer.choices
-                  ? `<fieldset class="offer-slide-selection offer-slide-choices"><legend>${escapeHtml(offer.choices.label || "اختار المنتجات")}</legend><div class="offer-selection-buttons">${offer.choiceOptions
-                      .map(
-                        (choice, choiceIndex) =>
-                          `<button class="offer-selection-chip" type="button" data-choice-offer="${escapeHtml(offer.id)}" data-choice-index="${choiceIndex}" aria-pressed="false">${escapeHtml(choice.label)}</button>`,
-                      )
-                      .join("")}</div><small data-choice-summary="${escapeHtml(offer.id)}">اختار ${offer.choicePick}</small></fieldset>`
-                  : "";
-                const sizesMarkup = offer.sizeOptions.length
-                  ? `<fieldset class="offer-slide-selection offer-slide-sizes"><legend>اختار الحجم</legend><div class="offer-selection-buttons">${offer.sizeOptions
-                      .map(
-                        (option, optionIndex) =>
-                          `<button class="offer-selection-chip" type="button" data-size-offer="${escapeHtml(offer.id)}" data-size-index="${optionIndex}" aria-pressed="${optionIndex === 0}">${escapeHtml(option.label)}</button>`,
-                      )
-                      .join("")}</div></fieldset>`
-                  : "";
-                const disabled = !dayAvailable || Boolean(offer.choices);
-                return `<article class="offer-slide" dir="rtl" data-offer-slide="${escapeHtml(offer.id)}" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${offers.length}">
+      .map((offer, index) => {
+        const imageSources =
+          Array.isArray(offer.images) && offer.images.length
+            ? offer.images
+            : [
+              ...offer.items.map((item) => item.product.image),
+              ...offer.choiceOptions.map(
+                (item) => item.product.image,
+              ),
+            ];
+        const images = imageSources
+          .map((source, imageIndex) => {
+            const itemName =
+              offer.items[imageIndex] &&
+              offer.items[imageIndex].product.name;
+            const choiceName =
+              offer.choiceOptions[imageIndex - offer.items.length] &&
+              offer.choiceOptions[
+                imageIndex - offer.items.length
+              ].label;
+            return `<div class="offer-slide-image"><img src="${escapeHtml(img(source))}" alt="${escapeHtml(itemName || choiceName || offer.title)}" loading="${index ? "lazy" : "eager"}" draggable="false"><span class="offer-slide-image-fallback" aria-hidden="true" hidden>✦</span></div>${imageIndex < imageSources.length - 1
+                ? '<span class="offer-slide-plus" aria-hidden="true">+</span>'
+                : ""
+              }`;
+          })
+          .join("");
+        const dayAvailable =
+          !ENFORCE_OFFER_DAY || new Date().getDay() === offer.validDay;
+        const validDay = EVENT_DAYS.find(
+          ({ day }) => day === offer.validDay,
+        );
+        const validDayName =
+          offer.validDay === 1
+            ? "الاثنين"
+            : validDay
+              ? validDay.name
+              : "الاثنين";
+        const buttonText = dayAvailable
+          ? offer.buttonText || "أضف العرض للسلة"
+          : `العرض ده متاح يوم ${validDayName} فقط`;
+        const priceState = bundleOfferPriceState(offer, [], 0);
+        const choicesMarkup = offer.choices
+          ? `<fieldset class="offer-slide-selection offer-slide-choices"><legend>${escapeHtml(offer.choices.label || "اختار المنتجات")}</legend><div class="offer-selection-buttons">${offer.choiceOptions
+            .map(
+              (choice, choiceIndex) =>
+                `<button class="offer-selection-chip" type="button" data-choice-offer="${escapeHtml(offer.id)}" data-choice-index="${choiceIndex}" aria-pressed="false">${escapeHtml(choice.label)}</button>`,
+            )
+            .join("")}</div><small data-choice-summary="${escapeHtml(offer.id)}">اختار ${offer.choicePick}</small></fieldset>`
+          : "";
+        const sizesMarkup = offer.sizeOptions.length
+          ? `<fieldset class="offer-slide-selection offer-slide-sizes"><legend>اختار الحجم</legend><div class="offer-selection-buttons">${offer.sizeOptions
+            .map(
+              (option, optionIndex) =>
+                `<button class="offer-selection-chip" type="button" data-size-offer="${escapeHtml(offer.id)}" data-size-index="${optionIndex}" aria-pressed="${optionIndex === 0}">${escapeHtml(option.label)}</button>`,
+            )
+            .join("")}</div></fieldset>`
+          : "";
+        const disabled = !dayAvailable || Boolean(offer.choices);
+        return `<article class="offer-slide" dir="rtl" data-offer-slide="${escapeHtml(offer.id)}" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${offers.length}">
                   <div class="offer-slide-content">
                     <span class="offer-slide-badge" data-offer-badge>${priceState.discount > 0 ? `وفّر ${priceState.discount} جنيه` : "عرض"}</span>
                     <h3>${escapeHtml(offer.title)}</h3>
                     <p class="offer-slide-description">${escapeHtml(offer.description)}</p>
                     ${choicesMarkup}${sizesMarkup}
                     <ul class="offer-slide-items">${offer.items
-                      .map(
-                        ({ product, qty }) =>
-                          `<li><span>${escapeHtml(product.name)}</span><b>× ${qty}</b></li>`,
-                      )
-                      .join("")}${offer.choices ? `<li data-choice-summary-row><span>${escapeHtml(offer.choices.label || "الاختيار")}: لم يتم الاختيار</span></li>` : ""}</ul>
+            .map(
+              ({ product, qty }) =>
+                `<li><span>${escapeHtml(product.name)}</span><b>× ${qty}</b></li>`,
+            )
+            .join("")}${offer.choices ? `<li data-choice-summary-row><span>${escapeHtml(offer.choices.label || "الاختيار")}: لم يتم الاختيار</span></li>` : ""}</ul>
                     ${offer.endsAt && formatOfferEndTime(offer.endsAt) ? `<p class="offer-slide-expiry">العروض لحد الساعة ${formatOfferEndTime(offer.endsAt)}</p>` : ""}
                     <div class="offer-slide-prices">
                       <del data-offer-original ${priceState.discount > 0 ? "" : "hidden"}>${priceState.originalPrice} جنيه</del>
@@ -1108,25 +1107,23 @@ function bundleOfferSliderMarkup(offers) {
                   </div>
                   <div class="offer-slide-media" role="group" aria-label="صور المنتجات">${images}</div>
                 </article>`;
-              })
-              .join("")}
+      })
+      .join("")}
           </div>
-          ${
-            offers.length > 1
-              ? '<button class="offer-slider-arrow offer-slider-prev" type="button" data-offer-prev aria-label="العرض السابق">→</button><button class="offer-slider-arrow offer-slider-next" type="button" data-offer-next aria-label="العرض التالي">←</button>'
-              : ""
-          }
+          ${offers.length > 1
+      ? '<button class="offer-slider-arrow offer-slider-prev" type="button" data-offer-prev aria-label="العرض السابق">→</button><button class="offer-slider-arrow offer-slider-next" type="button" data-offer-next aria-label="العرض التالي">←</button>'
+      : ""
+    }
         </div>
-        ${
-          offers.length > 1
-            ? `<div class="offer-slider-dots" role="group" aria-label="اختيار العرض">${offers
-                .map(
-                  (_, index) =>
-                    `<button type="button" data-offer-dot="${index}" aria-label="العرض ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
-                )
-                .join("")}</div>`
-            : ""
-        }
+        ${offers.length > 1
+      ? `<div class="offer-slider-dots" role="group" aria-label="اختيار العرض">${offers
+        .map(
+          (_, index) =>
+            `<button type="button" data-offer-dot="${index}" aria-label="العرض ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
+        )
+        .join("")}</div>`
+      : ""
+    }
       </div>`
     : '<p class="events-empty offer-slider-empty">العروض الجديدة لسه بتتحضر، تابعونا قريبًا ✨</p>';
   return `<section class="monday-offers" aria-labelledby="monday-offers-title"><div class="monday-offers-heading"><span class="offers-kicker">عروض طول اليوم</span><h3 id="monday-offers-title">عروض الاثنين</h3><p>اختيارات مميزة بسعر باقة أوفر.</p></div>${slider}</section>`;
@@ -1153,7 +1150,7 @@ function eventTimeLabel(event) {
 }
 function initBundleOfferSlider(container, offers) {
   const slider = container.querySelector("[data-offer-slider]");
-  if (!slider) return () => {};
+  if (!slider) return () => { };
   const track = slider.querySelector(".offer-slider-track");
   const slides = Array.from(track.querySelectorAll(".offer-slide"));
   const dots = Array.from(slider.querySelectorAll("[data-offer-dot]"));
@@ -1460,11 +1457,11 @@ function eventsSectionMarkup() {
     .sort((a, b) => a.startMinutes - b.startMinutes);
   const todaySection = todayEvents.length
     ? `<section class="events-today" aria-labelledby="events-today-title"><h3 id="events-today-title">إيفينتات النهارده</h3><ul>${todayEvents
-        .map(
-          (event) =>
-            `<li><span>${escapeHtml(event.icon || "✨")} ${escapeHtml(event.title)}</span><time>${eventTimeLabel(event)}</time></li>`,
-        )
-        .join("")}</ul></section>`
+      .map(
+        (event) =>
+          `<li><span>${escapeHtml(event.icon || "✨")} ${escapeHtml(event.title)}</span><time>${eventTimeLabel(event)}</time></li>`,
+      )
+      .join("")}</ul></section>`
     : "";
   const tabs = EVENT_DAYS.map(({ day, name }) => {
     const count = events.filter((event) => event.day === day).length;
@@ -1481,7 +1478,7 @@ function initEventTabs(container, bundleOffers) {
   const hasMondayTab = tabs.some(
     (tab) => Number(tab.dataset.eventDay) === 1,
   );
-  let stopOfferAutoplay = () => {};
+  let stopOfferAutoplay = () => { };
   const renderDay = (day, focusTab = false) => {
     const selectedTab = tabs.find((tab) => Number(tab.dataset.eventDay) === day);
     if (!selectedTab) return;
@@ -1497,12 +1494,12 @@ function initEventTabs(container, bundleOffers) {
       .sort((a, b) => a.startMinutes - b.startMinutes);
     const eventMarkup = dayEvents.length
       ? `<div class="events-grid">${dayEvents
-          .map(
-            (event, index) =>
-              `<article class="event-card" style="animation-delay:${index * 0.06}s"><div class="event-icon">${event.image ? `<img src="${escapeHtml(event.image)}" alt="${escapeHtml(event.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml(event.icon || "✨")}</span>`}</div><div class="event-content"><div class="event-card-heading"><h3>${escapeHtml(event.title)}</h3>${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ""}</div><p>${escapeHtml(event.description)}</p><time>${eventTimeLabel(event)}</time></div></article>`,
-          )
-          .join("")}</div>`
-      : '<p class="events-empty">مفيش فعاليات النهارده، بس العروض مستنياك 😉</p>';
+        .map(
+          (event, index) =>
+            `<article class="event-card" style="animation-delay:${index * 0.06}s"><div class="event-icon">${event.image ? `<img src="${escapeHtml(event.image)}" alt="${escapeHtml(event.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml(event.icon || "✨")}</span>`}</div><div class="event-content"><div class="event-card-heading"><h3>${escapeHtml(event.title)}</h3>${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ""}</div><p>${escapeHtml(event.description)}</p><time>${eventTimeLabel(event)}</time></div></article>`,
+        )
+        .join("")}</div>`
+      : '<p class="events-empty">مفيش فعاليات النهارده</p>';
     panel.innerHTML = `${day === 1 ? bundleOfferSliderMarkup(bundleOffers) : ""}${eventMarkup}`;
     if (day === 1)
       stopOfferAutoplay = initBundleOfferSlider(panel, bundleOffers);
@@ -1540,11 +1537,11 @@ function cart() {
     const c = get();
     $("#items").innerHTML = c.length
       ? c
-          .map(
-            (x, i) =>
-              `<div class="ci"><img src="${escapeHtml(img(x.img))}" alt="${escapeHtml(x.name)}"><div><b>${escapeHtml(x.name)}</b><br><small>${x.price} ج.م</small>${x.variantLabel ? `<small class="cart-bundle-details">${escapeHtml(x.variantLabel)}</small>` : ""}${x.bundleSize ? `<small class="cart-bundle-details">الحجم: ${escapeHtml(x.bundleSize)}</small>` : ""}${Array.isArray(x.bundleItems) && x.bundleItems.length ? `<small class="cart-bundle-details">يشمل: ${x.bundleItems.map((item) => `${escapeHtml(item.name)} × ${item.qty}`).join("، ")}</small>` : ""}<label class="cart-note-label" for="cart-note-${i}">ملاحظة المنتج</label><input class="cart-note" id="cart-note-${i}" data-note-index="${i}" value="${escapeHtml(x.note || "")}" placeholder="أضف ملاحظة للمنتج"></div><div class="q"><button data-i="${i}" data-a="-" aria-label="تقليل الكمية">−</button><b>${x.qty}</b><button data-i="${i}" data-a="+" aria-label="زيادة الكمية">+</button></div><button class="x" data-i="${i}" data-a="x" aria-label="إزالة ${escapeHtml(x.name)}">✕</button></div>`,
-          )
-          .join("")
+        .map(
+          (x, i) =>
+            `<div class="ci"><img src="${escapeHtml(img(x.img))}" alt="${escapeHtml(x.name)}"><div><b>${escapeHtml(x.name)}</b><br><small>${x.price} ج.م</small>${x.variantLabel ? `<small class="cart-bundle-details">${escapeHtml(x.variantLabel)}</small>` : ""}${x.bundleSize ? `<small class="cart-bundle-details">الحجم: ${escapeHtml(x.bundleSize)}</small>` : ""}${Array.isArray(x.bundleItems) && x.bundleItems.length ? `<small class="cart-bundle-details">يشمل: ${x.bundleItems.map((item) => `${escapeHtml(item.name)} × ${item.qty}`).join("، ")}</small>` : ""}<label class="cart-note-label" for="cart-note-${i}">ملاحظة المنتج</label><input class="cart-note" id="cart-note-${i}" data-note-index="${i}" value="${escapeHtml(x.note || "")}" placeholder="أضف ملاحظة للمنتج"></div><div class="q"><button data-i="${i}" data-a="-" aria-label="تقليل الكمية">−</button><b>${x.qty}</b><button data-i="${i}" data-a="+" aria-label="زيادة الكمية">+</button></div><button class="x" data-i="${i}" data-a="x" aria-label="إزالة ${escapeHtml(x.name)}">✕</button></div>`,
+        )
+        .join("")
       : "<p>السلة فارغة. <a href='restaurant.html' style='color:var(--g)'>تصفح المطعم</a></p>";
     $("#sum").innerHTML = c.length
       ? `<div class="tot"><span>الإجمالي</span><span>${c.reduce((a, x) => a + x.price * x.qty, 0)} ج.م</span></div>`
@@ -1604,10 +1601,10 @@ function cart() {
         mode == "dine-in"
           ? [`نوع الطلب: صالة`, `رقم الطاولة: ${tableNumber}`]
           : [
-              `نوع الطلب: تيك أواي`,
-              `طريقة الاستلام: ${takeawayType == "delivery" ? "توصيل" : "استلام من المكان"}`,
-              ...(takeawayType == "delivery" ? [`العنوان: ${address}`] : []),
-            ],
+            `نوع الطلب: تيك أواي`,
+            `طريقة الاستلام: ${takeawayType == "delivery" ? "توصيل" : "استلام من المكان"}`,
+            ...(takeawayType == "delivery" ? [`العنوان: ${address}`] : []),
+          ],
       L = [
         "*طلب جديد من Queen*",
         `الاسم: ${n}`,
