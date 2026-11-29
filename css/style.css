@@ -2562,6 +2562,9 @@ footer.site-footer::before {
   font-size: 1.35rem;
   cursor: pointer;
   transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .movie-slider-arrow:hover {
   background: var(--g);
