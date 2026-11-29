@@ -1137,6 +1137,7 @@ const activeEvents = () =>
   EVENTS.filter((event) => event.active !== false).map((event) => ({
     ...event,
     startMinutes: event.allDay ? -1 : eventTimeInMinutes(event.startTime),
+    endMinutes: event.allDay ? -1 : eventTimeInMinutes(event.endTime),
   }));
 function eventTimeInMinutes(time) {
   const [hours, minutes] = time.split(":").map(Number);
@@ -1152,6 +1153,16 @@ function eventTimeLabel(event) {
   return event.allDay
     ? "طول اليوم"
     : `${formatEventTime(event.startTime)} - ${formatEventTime(event.endTime)}`;
+}
+function eventStatus(event) {
+  if (event.allDay) return { key: "running", label: "شغال دلوقتي" };
+  const now = new Date();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  if (currentMinutes >= event.endMinutes)
+    return { key: "finished", label: "خلص" };
+  if (currentMinutes >= event.startMinutes)
+    return { key: "running", label: "شغال دلوقتي" };
+  return { key: "upcoming", label: "لسه هيبدأ" };
 }
 function initBundleOfferSlider(container, offers) {
   const slider = container.querySelector("[data-offer-slider]");
@@ -1454,6 +1465,183 @@ function initBundleOfferSlider(container, offers) {
     autoplay = window.setInterval(() => showSlide(currentIndex + 1), 5000);
   return stopAutoplay;
 }
+function movieNightSliderMarkup(movies) {
+  if (!movies.length) return "";
+  return `<section class="movie-night" aria-labelledby="movie-night-title"><div class="movie-night-heading"><span class="offers-kicker">ليلة أفلام</span><h3 id="movie-night-title">موفي نايت</h3><p>اعرف حالة كل فيلم حسب الساعة الحالية.</p></div><div class="movie-slider" data-movie-slider tabindex="0" role="region" aria-label="موفي نايت"><div class="movie-slider-viewport"><div class="movie-slider-track" dir="ltr">${movies
+    .map((event, index) => {
+      const image = event.image
+        ? `<img src="${escapeHtml(encodeURI(event.image))}" alt="${escapeHtml(event.title)}" loading="${index ? "lazy" : "eager"}" draggable="false">`
+        : `<span class="movie-slide-fallback" aria-hidden="true">${escapeHtml(event.icon || "🎬")}</span>`;
+      const status = eventStatus(event);
+      return `<article class="movie-slide" dir="rtl" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${movies.length}" data-movie-status="${status.key}" data-start="${event.startMinutes}" data-end="${event.endMinutes}"><div class="movie-slide-frame">${image}<div class="movie-slide-caption"><div><h3>${escapeHtml(event.title)}</h3><time>${eventTimeLabel(event)}</time></div><span class="movie-status movie-status-${status.key}">${status.label}</span></div></div></article>`;
+    })
+    .join("")}</div>${movies.length > 1
+      ? '<button class="movie-slider-arrow movie-slider-prev" type="button" data-movie-prev aria-label="الفيلم السابق">→</button><button class="movie-slider-arrow movie-slider-next" type="button" data-movie-next aria-label="الفيلم التالي">←</button>'
+      : ""
+    }</div>${movies.length > 1
+      ? `<div class="movie-slider-dots" role="group" aria-label="اختيار الفيلم">${movies
+        .map(
+          (_, index) =>
+            `<button type="button" data-movie-dot="${index}" aria-label="الفيلم ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
+        )
+        .join("")}</div>`
+      : ""
+    }</div></section>`;
+}
+function initMovieNightSlider(container) {
+  const slider = container.querySelector("[data-movie-slider]");
+  if (!slider) return () => {};
+  const track = slider.querySelector(".movie-slider-track");
+  const slides = Array.from(track.querySelectorAll(".movie-slide"));
+  const dots = Array.from(slider.querySelectorAll("[data-movie-dot]"));
+  let currentIndex = 0;
+  let pointerStartX = null;
+  let pointerStartY = null;
+  let pointerId = null;
+  let dragging = false;
+  let suppressClick = false;
+  let autoplay;
+  const updateStatuses = () => {
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    let preferredIndex = -1;
+    slides.forEach((slide, index) => {
+      const start = Number(slide.dataset.start);
+      const end = Number(slide.dataset.end);
+      let key = "upcoming";
+      let label = "لسه هيبدأ";
+      if (currentMinutes >= end) {
+        key = "finished";
+        label = "خلص";
+      } else if (currentMinutes >= start) {
+        key = "running";
+        label = "شغال دلوقتي";
+        preferredIndex = index;
+      } else if (preferredIndex < 0) {
+        preferredIndex = index;
+      }
+      slide.dataset.movieStatus = key;
+      slide.querySelector(".movie-status").className = `movie-status movie-status-${key}`;
+      slide.querySelector(".movie-status").textContent = label;
+    });
+    if (preferredIndex >= 0) showSlide(preferredIndex);
+  };
+  const stopAutoplay = () => {
+    window.clearInterval(autoplay);
+    autoplay = null;
+  };
+  const showSlide = (index) => {
+    if (!slides.length) return;
+    currentIndex = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(${currentIndex * 100}%)`;
+    slides.forEach((slide, slideIndex) => {
+      const active = slideIndex === currentIndex;
+      slide.setAttribute("aria-hidden", String(!active));
+      slide.inert = !active;
+    });
+    dots.forEach((dot, dotIndex) => {
+      if (dotIndex === currentIndex) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+  const resetPointerDrag = (event) => {
+    if (event && pointerId !== null && event.pointerId !== pointerId) return;
+    pointerStartX = null;
+    pointerStartY = null;
+    pointerId = null;
+    dragging = false;
+    slider.classList.remove("is-dragging");
+  };
+  const onPointerMove = (event) => {
+    if (event.pointerId !== pointerId || pointerStartX === null) return;
+    const distanceX = event.clientX - pointerStartX;
+    const distanceY = event.clientY - pointerStartY;
+    if (!dragging) {
+      if (Math.abs(distanceX) < 45 || Math.abs(distanceX) <= Math.abs(distanceY))
+        return;
+      dragging = true;
+      slider.classList.add("is-dragging");
+      if (slider.hasPointerCapture && !slider.hasPointerCapture(pointerId))
+        slider.setPointerCapture(pointerId);
+    }
+    event.preventDefault();
+  };
+  const onPointerUp = (event) => {
+    if (event.pointerId !== pointerId || pointerStartX === null) return;
+    const distance = event.clientX - pointerStartX;
+    const wasDragging = dragging;
+    resetPointerDrag();
+    if (!wasDragging) return;
+    showSlide(currentIndex + (distance > 0 ? 1 : -1));
+    suppressClick = true;
+    window.setTimeout(() => {
+      suppressClick = false;
+    }, 50);
+  };
+  const onClick = (event) => {
+    stopAutoplay();
+    const previous = event.target.closest("[data-movie-prev]");
+    const next = event.target.closest("[data-movie-next]");
+    const dot = event.target.closest("[data-movie-dot]");
+    if (previous) showSlide(currentIndex - 1);
+    else if (next) showSlide(currentIndex + 1);
+    else if (dot) showSlide(Number(dot.dataset.movieDot));
+  };
+  const onClickCapture = (event) => {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+  };
+  const onKeydown = (event) => {
+    if (event.key === "ArrowRight") showSlide(currentIndex + 1);
+    else if (event.key === "ArrowLeft") showSlide(currentIndex - 1);
+    else return;
+    event.preventDefault();
+    stopAutoplay();
+  };
+  const onPointerDown = (event) => {
+    if (
+      pointerId !== null ||
+      event.target.closest("button") ||
+      (event.pointerType === "mouse" && event.button !== 0)
+    )
+      return;
+    stopAutoplay();
+    pointerStartX = event.clientX;
+    pointerStartY = event.clientY;
+    pointerId = event.pointerId;
+  };
+  showSlide(0);
+  slider.addEventListener("click", onClick);
+  slider.addEventListener("click", onClickCapture, true);
+  slider.addEventListener("keydown", onKeydown);
+  slider.addEventListener("pointerdown", onPointerDown);
+  slider.addEventListener("mouseenter", stopAutoplay);
+  slider.addEventListener("focusin", stopAutoplay);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", resetPointerDrag);
+  if (
+    slides.length > 1 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+    autoplay = window.setInterval(() => showSlide(currentIndex + 1), 5000);
+  updateStatuses();
+  const statusTimer = window.setInterval(updateStatuses, 30000);
+  return () => {
+    stopAutoplay();
+    window.clearInterval(statusTimer);
+    slider.removeEventListener("click", onClick);
+    slider.removeEventListener("click", onClickCapture, true);
+    slider.removeEventListener("keydown", onKeydown);
+    slider.removeEventListener("pointerdown", onPointerDown);
+    slider.removeEventListener("mouseenter", stopAutoplay);
+    slider.removeEventListener("focusin", stopAutoplay);
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", onPointerUp);
+    window.removeEventListener("pointercancel", resetPointerDrag);
+  };
+}
 function eventsSectionMarkup() {
   const events = activeEvents();
   const today = new Date().getDay();
@@ -1463,8 +1651,10 @@ function eventsSectionMarkup() {
   const todaySection = todayEvents.length
     ? `<section class="events-today" aria-labelledby="events-today-title"><h3 id="events-today-title">إيفينتات النهارده</h3><ul>${todayEvents
       .map(
-        (event) =>
-          `<li><span>${escapeHtml(event.icon || "✨")} ${escapeHtml(event.title)}</span><time>${eventTimeLabel(event)}</time></li>`,
+        (event) => {
+          const status = eventStatus(event);
+          return `<li><span>${escapeHtml(event.icon || "✨")} ${escapeHtml(event.title)}</span><div class="events-today-meta"><time>${eventTimeLabel(event)}</time><span class="event-status event-status-${status.key}">${status.label}</span></div></li>`;
+        },
       )
       .join("")}</ul></section>`
     : "";
@@ -1484,10 +1674,12 @@ function initEventTabs(container, bundleOffers) {
     (tab) => Number(tab.dataset.eventDay) === 1,
   );
   let stopOfferAutoplay = () => { };
+  let stopMovieAutoplay = () => { };
   const renderDay = (day, focusTab = false) => {
     const selectedTab = tabs.find((tab) => Number(tab.dataset.eventDay) === day);
     if (!selectedTab) return;
     stopOfferAutoplay();
+    stopMovieAutoplay();
     tabs.forEach((tab) => {
       const selected = tab === selectedTab;
       tab.setAttribute("aria-selected", String(selected));
@@ -1497,17 +1689,22 @@ function initEventTabs(container, bundleOffers) {
     const dayEvents = events
       .filter((event) => event.day === day)
       .sort((a, b) => a.startMinutes - b.startMinutes);
-    const eventMarkup = dayEvents.length
-      ? `<div class="events-grid">${dayEvents
+    const movieEvents = dayEvents.filter((event) => event.tag === "موفي نايت");
+    const otherEvents = dayEvents.filter((event) => event.tag !== "موفي نايت");
+    const eventMarkup = otherEvents.length
+      ? `<div class="events-grid">${otherEvents
         .map(
           (event, index) =>
-            `<article class="event-card" style="animation-delay:${index * 0.06}s"><div class="event-icon">${event.image ? `<img src="${escapeHtml(event.image)}" alt="${escapeHtml(event.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml(event.icon || "✨")}</span>`}</div><div class="event-content"><div class="event-card-heading"><h3>${escapeHtml(event.title)}</h3>${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ""}</div><p>${escapeHtml(event.description)}</p><time>${eventTimeLabel(event)}</time></div></article>`,
+            `<article class="event-card" style="animation-delay:${index * 0.06}s"><div class="event-icon">${event.image ? `<img src="${escapeHtml(encodeURI(event.image))}" alt="${escapeHtml(event.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml(event.icon || "✨")}</span>`}</div><div class="event-content"><div class="event-card-heading"><h3>${escapeHtml(event.title)}</h3>${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ""}</div><p>${escapeHtml(event.description)}</p><time>${eventTimeLabel(event)}</time></div></article>`,
         )
         .join("")}</div>`
-      : '<p class="events-empty">مفيش فعاليات النهارده</p>';
-    panel.innerHTML = `${day === 1 ? bundleOfferSliderMarkup(bundleOffers) : ""}${eventMarkup}`;
+      : movieEvents.length
+        ? ""
+        : '<p class="events-empty">مفيش فعاليات النهارده</p>';
+    panel.innerHTML = `${day === 1 ? bundleOfferSliderMarkup(bundleOffers) : ""}${movieNightSliderMarkup(movieEvents)}${eventMarkup}`;
     if (day === 1)
       stopOfferAutoplay = initBundleOfferSlider(panel, bundleOffers);
+    stopMovieAutoplay = initMovieNightSlider(panel);
     if (focusTab) selectedTab.focus();
   };
   tablist.addEventListener("click", (event) => {
