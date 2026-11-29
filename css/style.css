@@ -2472,7 +2472,12 @@ footer.site-footer::before {
   bottom: 0;
   left: 0;
   height: 38%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.96) 0%, rgba(0, 0, 0, 0.78) 42%, transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.78) 42%,
+    transparent 100%
+  );
   box-shadow: inset 0 -90px 70px rgba(0, 0, 0, 0.58);
   content: "";
   pointer-events: none;
@@ -2686,5 +2691,139 @@ footer.site-footer::before {
   }
   .event-day-tab {
     transition: none;
+  }
+}
+
+/* حجز الفيلم */
+.movie-book-price {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(201, 162, 75, 0.5);
+  border-radius: 999px;
+  background: rgba(201, 162, 75, 0.12);
+  color: var(--g2);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.movie-slide-book {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(201, 162, 75, 0.3);
+  background: #0d0d0d;
+}
+.movie-book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.movie-book-info b {
+  color: #fff;
+  font-size: 0.95rem;
+}
+.movie-book-info span {
+  color: var(--g2);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.movie-book-btn:disabled {
+  background: #3a3a3a;
+  color: #bbb;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.movie-book-modal {
+  position: fixed;
+  z-index: 2500;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.movie-book-modal.is-open {
+  display: flex;
+}
+.movie-book-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+}
+.movie-book-panel {
+  position: relative;
+  width: min(440px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.4rem;
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  border-radius: 18px;
+  background: var(--b2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+.movie-book-panel h2 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1.4rem;
+}
+.movie-book-when {
+  margin-bottom: 0.8rem;
+  color: #bcb7ad;
+  font-size: 0.86rem;
+}
+.movie-book-panel label {
+  display: block;
+  margin: 0.7rem 0 0.3rem;
+  font-size: 0.85rem;
+  color: #d8d2c4;
+}
+.movie-book-panel input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  border-radius: 10px;
+  background: #0a0a0a;
+  color: #fff;
+  font: inherit;
+}
+.movie-book-panel input:focus {
+  outline: 2px solid var(--g);
+  outline-offset: 1px;
+}
+.movie-book-close {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.8rem;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.movie-book-seats,
+.movie-book-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.movie-book-total {
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgba(201, 162, 75, 0.35);
+}
+.movie-book-total strong {
+  color: var(--g2);
+  font-size: 1.25rem;
+}
+.movie-book-confirm {
+  width: 100%;
+  margin-top: 1rem;
+}
+@media (max-width: 640px) {
+  .movie-slide-book {
+    padding: 0.8rem 1rem;
   }
 }

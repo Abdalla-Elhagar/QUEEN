@@ -110,9 +110,7 @@ const updateProductVariantState = () => {
   const addButton = productModal.querySelector(".product-modal-add");
   addButton.disabled = missingRequiredOption;
   const selectionLabels = [
-    ...(size
-      ? [`${product.sizeLabel || "الحجم"}: ${size.label}`]
-      : []),
+    ...(size ? [`${product.sizeLabel || "الحجم"}: ${size.label}`] : []),
     ...options
       .filter((option) => option.choice)
       .map((option) => `${option.label}: ${option.choice}`),
@@ -123,9 +121,9 @@ const updateProductVariantState = () => {
     variantKey:
       !modalProductIsOffer && productHasVariants(product)
         ? JSON.stringify({
-          size: size ? size.id : "",
-          options: options.map(({ id, choice }) => [id, choice]),
-        })
+            size: size ? size.id : "",
+            options: options.map(({ id, choice }) => [id, choice]),
+          })
         : undefined,
     variantOptions: options.filter((option) => option.choice),
   };
@@ -146,17 +144,19 @@ const renderProductVariants = (product, showVariants) => {
   variants.innerHTML = [
     ...(product.sizes && product.sizes.length
       ? [
-        `<fieldset class="product-modal-variant-group"><legend>${escapeHtml(product.sizeLabel || "الحجم")}</legend><div class="product-modal-variant-choices">${product.sizes
-          .map(
-            (size, index) =>
-              `<label><input type="radio" name="product-size" data-product-size="${index}" ${index === 0 ? "checked" : ""}><span>${escapeHtml(size.label)} <small>${size.price} ج.م</small></span></label>`,
-          )
-          .join("")}</div></fieldset>`,
-      ]
+          `<fieldset class="product-modal-variant-group"><legend>${escapeHtml(product.sizeLabel || "الحجم")}</legend><div class="product-modal-variant-choices">${product.sizes
+            .map(
+              (size, index) =>
+                `<label><input type="radio" name="product-size" data-product-size="${index}" ${index === 0 ? "checked" : ""}><span>${escapeHtml(size.label)} <small>${size.price} ج.م</small></span></label>`,
+            )
+            .join("")}</div></fieldset>`,
+        ]
       : []),
     ...(product.options || []).map(
       (option, optionIndex) =>
-        `<fieldset class="product-modal-variant-group"><legend>${escapeHtml(option.label)}${option.required ? " *" : ""}</legend><div class="product-modal-variant-choices">${(option.choices || [])
+        `<fieldset class="product-modal-variant-group"><legend>${escapeHtml(option.label)}${option.required ? " *" : ""}</legend><div class="product-modal-variant-choices">${(
+          option.choices || []
+        )
           .map(
             (choice, choiceIndex) =>
               `<label><input type="radio" name="product-option-${optionIndex}" data-product-option="${escapeHtml(option.id)}" value="${escapeHtml(choice)}"><span>${escapeHtml(choice)}</span></label>`,
@@ -258,12 +258,11 @@ const openProductModal = (card) => {
   renderProductVariants(product, !modalProductIsOffer);
   updateProductVariantState();
   const existingItem = get().find(
-    (item) =>
-      item.id == product.id &&
-      item.type == modalProductType,
+    (item) => item.id == product.id && item.type == modalProductType,
   );
-  productModal.querySelector(".product-modal-note").value =
-    existingItem ? existingItem.note || "" : "";
+  productModal.querySelector(".product-modal-note").value = existingItem
+    ? existingItem.note || ""
+    : "";
   const inCart = Boolean(existingItem) && !modalProductIsOffer;
   productModal.querySelector(".product-modal-quantity").textContent = "1";
   setProductModalCartState(inCart);
@@ -311,18 +310,11 @@ productModal.addEventListener("click", (event) => {
     const note = modalProductIsOffer
       ? ""
       : productModal.querySelector(".product-modal-note").value.trim();
-    addToCart(
-      modalProduct,
-      modalProductType,
-      quantity,
-      note,
-      variant.price,
-      {
-        variantKey: variant.variantKey,
-        variantLabel: variant.variantLabel,
-        variantOptions: variant.variantOptions,
-      },
-    );
+    addToCart(modalProduct, modalProductType, quantity, note, variant.price, {
+      variantKey: variant.variantKey,
+      variantLabel: variant.variantLabel,
+      variantOptions: variant.variantOptions,
+    });
     updateMenuCardCartState(true);
     setProductModalCartState(true);
   } else if (event.target.closest('[data-modal-action="remove"]')) {
@@ -414,7 +406,7 @@ const toast = (t) => {
 if (P !== "home") {
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<nav class="nav"><div class="nav-links"><a href="restaurant.html" class="${P == "restaurant" ? "on" : ""}">المطعم</a><a href="cafe.html" class="${P == "cafe" ? "on" : ""}">الكافيه</a><a href="offers.html" class="${P == "offers" ? "on" : ""}">العروض والفعاليات</a></div><a class="logo" href="index.html" aria-label="الصفحة الرئيسية"><img src="img/logo.jpeg" alt="Queen"></a><div class="nav-actions"><a class="cart-link ${P == "cart" ? "on" : ""}" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>السلة</span><span class="bdg">0</span></a></div></nav>`,
+    `<nav class="nav"><div class="nav-links"><a href="restaurant.html" class="${P == "restaurant" ? "on" : ""}">المطعم</a><a href="cafe.html" class="${P == "cafe" ? "on" : ""}">الكافيه</a><a href="offers.html" class="${P == "offers" ? "on" : ""}">الفعاليات</a></div><a class="logo" href="index.html" aria-label="الصفحة الرئيسية"><img src="img/logo.jpeg" alt="Queen"></a><div class="nav-actions"><a class="cart-link ${P == "cart" ? "on" : ""}" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>السلة</span><span class="bdg">0</span></a></div></nav>`,
   );
   document.body.insertAdjacentHTML(
     "beforeend",
@@ -437,10 +429,14 @@ if (P !== "home") {
               <a href="${SOCIAL_LINKS.instagram}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="ig-dot" cx="17.7" cy="6.8" r="1"/></svg>
               </a>
-              ${SOCIAL_LINKS.tiktok ? `
+              ${
+                SOCIAL_LINKS.tiktok
+                  ? `
               <a href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 3 15.66a6.34 6.34 0 0 0 10.82 4.47 6.27 6.27 0 0 0 1.9-4.47V8.01a8.16 8.16 0 0 0 4.87 1.6V6.69z"/></svg>
-              </a>` : ""}
+              </a>`
+                  : ""
+              }
             </div>
           </section>
         </div>
@@ -645,19 +641,17 @@ function menu(type) {
         return (
           `<section class="menu-section"><h2 class="ttl">${category.icon} ${category.name}</h2><div class="grid">` +
           categoryProducts
-            .map(
-              (product, i) => {
-                const lowestPrice =
-                  product.sizes && product.sizes.length
-                    ? Math.min(...product.sizes.map((size) => size.price))
-                    : product.price;
-                const priceLabel =
-                  product.sizes && product.sizes.length
-                    ? `يبدأ من ${lowestPrice} ج.م`
-                    : `${product.price} ج.م`;
-                return `<article class="card" data-product-card data-product-type="${type}" data-id="${escapeHtml(product.id)}" tabindex="0" role="group" aria-label="تفاصيل ${escapeHtml(product.name)}" aria-haspopup="dialog" style="animation-delay:${i * 0.1}s"><img src="${escapeHtml(img(product.image))}" alt="${escapeHtml(product.name)}" loading="lazy"><div class="bd"><h3>${escapeHtml(product.name)}</h3>${product.description ? `<p>${escapeHtml(product.description)}</p>` : ""}<div class="row"><span class="price">${priceLabel}</span></div><button class="btn" data-a="add">عرض</button></div></article>`;
-              },
-            )
+            .map((product, i) => {
+              const lowestPrice =
+                product.sizes && product.sizes.length
+                  ? Math.min(...product.sizes.map((size) => size.price))
+                  : product.price;
+              const priceLabel =
+                product.sizes && product.sizes.length
+                  ? `يبدأ من ${lowestPrice} ج.م`
+                  : `${product.price} ج.م`;
+              return `<article class="card" data-product-card data-product-type="${type}" data-id="${escapeHtml(product.id)}" tabindex="0" role="group" aria-label="تفاصيل ${escapeHtml(product.name)}" aria-haspopup="dialog" style="animation-delay:${i * 0.1}s"><img src="${escapeHtml(img(product.image))}" alt="${escapeHtml(product.name)}" loading="lazy"><div class="bd"><h3>${escapeHtml(product.name)}</h3>${product.description ? `<p>${escapeHtml(product.description)}</p>` : ""}<div class="row"><span class="price">${priceLabel}</span></div><button class="btn" data-a="add">عرض</button></div></article>`;
+            })
             .join("") +
           "</div></section>"
         );
@@ -753,7 +747,7 @@ function menu(type) {
           categoryScrollArea.classList.add("is-dragging");
           try {
             categoryScrollArea.setPointerCapture(pointerId);
-          } catch (err) { }
+          } catch (err) {}
         }
         // السحب يمين = الشريط يتحرك يمين، والعكس
         categoryOffset = wrapCategoryOffset(startOffset + dx);
@@ -871,9 +865,7 @@ function resolveBundleOffers() {
   return OFFERS.filter((offer) => offer && offer.active !== false)
     .map((offer) => {
       if (!Array.isArray(offer.items || [])) {
-        console.warn(
-          `تعذر قراءة منتجات العرض "${offer.id || "بدون اسم"}".`,
-        );
+        console.warn(`تعذر قراءة منتجات العرض "${offer.id || "بدون اسم"}".`);
         return null;
       }
       const base = resolveOfferProducts(offer, offer.items || [], "أساسي");
@@ -906,9 +898,7 @@ function resolveBundleOffers() {
       let sizeOptions = [];
       if (offer.options !== undefined) {
         if (!Array.isArray(offer.options)) {
-          console.warn(
-            `تم تجاهل العرض "${offer.id}": خيارات السعر غير صالحة.`,
-          );
+          console.warn(`تم تجاهل العرض "${offer.id}": خيارات السعر غير صالحة.`);
           return null;
         }
         sizeOptions = offer.options.filter((option) => {
@@ -918,9 +908,7 @@ function resolveBundleOffers() {
             !Number.isFinite(option.price) ||
             option.price < 0
           ) {
-            console.warn(
-              `تم تجاهل خيار سعر غير صالح في العرض "${offer.id}".`,
-            );
+            console.warn(`تم تجاهل خيار سعر غير صالح في العرض "${offer.id}".`);
             return false;
           }
           return true;
@@ -1033,76 +1021,80 @@ function bundleOfferSliderMarkup(offers) {
         <div class="offer-slider-viewport">
           <div class="offer-slider-track" dir="ltr">
             ${offers
-      .map((offer, index) => {
-        const imageSources =
-          Array.isArray(offer.images) && offer.images.length
-            ? offer.images
-            : [
-              ...offer.items.map((item) => item.product.image),
-              ...offer.choiceOptions.map(
-                (item) => item.product.image,
-              ),
-            ];
-        const images = imageSources
-          .map((source, imageIndex) => {
-            const itemName =
-              offer.items[imageIndex] &&
-              offer.items[imageIndex].product.name;
-            const choiceName =
-              offer.choiceOptions[imageIndex - offer.items.length] &&
-              offer.choiceOptions[
-                imageIndex - offer.items.length
-              ].label;
-            return `<div class="offer-slide-image"><img src="${escapeHtml(img(source))}" alt="${escapeHtml(itemName || choiceName || offer.title)}" loading="${index ? "lazy" : "eager"}" draggable="false"><span class="offer-slide-image-fallback" aria-hidden="true" hidden>✦</span></div>${imageIndex < imageSources.length - 1
-              ? '<span class="offer-slide-plus" aria-hidden="true">+</span>'
-              : ""
-              }`;
-          })
-          .join("");
-        const dayAvailable =
-          !ENFORCE_OFFER_DAY || new Date().getDay() === offer.validDay;
-        const validDay = EVENT_DAYS.find(
-          ({ day }) => day === offer.validDay,
-        );
-        const validDayName =
-          offer.validDay === 1
-            ? "الاثنين"
-            : validDay
-              ? validDay.name
-              : "الاثنين";
-        const buttonText = dayAvailable
-          ? offer.buttonText || "أضف العرض للسلة"
-          : `العرض ده متاح يوم ${validDayName} فقط`;
-        const priceState = bundleOfferPriceState(offer, [], 0);
-        const choicesMarkup = offer.choices
-          ? `<fieldset class="offer-slide-selection offer-slide-choices"><legend>${escapeHtml(offer.choices.label || "اختار المنتجات")}</legend><div class="offer-selection-buttons">${offer.choiceOptions
-            .map(
-              (choice, choiceIndex) =>
-                `<button class="offer-selection-chip" type="button" data-choice-offer="${escapeHtml(offer.id)}" data-choice-index="${choiceIndex}" aria-pressed="false">${escapeHtml(choice.label)}</button>`,
-            )
-            .join("")}</div><small data-choice-summary="${escapeHtml(offer.id)}">اختار ${offer.choicePick}</small></fieldset>`
-          : "";
-        const sizesMarkup = offer.sizeOptions.length
-          ? `<fieldset class="offer-slide-selection offer-slide-sizes"><legend>اختار الحجم</legend><div class="offer-selection-buttons">${offer.sizeOptions
-            .map(
-              (option, optionIndex) =>
-                `<button class="offer-selection-chip" type="button" data-size-offer="${escapeHtml(offer.id)}" data-size-index="${optionIndex}" aria-pressed="${optionIndex === 0}">${escapeHtml(option.label)}</button>`,
-            )
-            .join("")}</div></fieldset>`
-          : "";
-        const disabled = !dayAvailable || Boolean(offer.choices);
-        return `<article class="offer-slide" dir="rtl" data-offer-slide="${escapeHtml(offer.id)}" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${offers.length}">
+              .map((offer, index) => {
+                const imageSources =
+                  Array.isArray(offer.images) && offer.images.length
+                    ? offer.images
+                    : [
+                        ...offer.items.map((item) => item.product.image),
+                        ...offer.choiceOptions.map(
+                          (item) => item.product.image,
+                        ),
+                      ];
+                const images = imageSources
+                  .map((source, imageIndex) => {
+                    const itemName =
+                      offer.items[imageIndex] &&
+                      offer.items[imageIndex].product.name;
+                    const choiceName =
+                      offer.choiceOptions[imageIndex - offer.items.length] &&
+                      offer.choiceOptions[imageIndex - offer.items.length]
+                        .label;
+                    return `<div class="offer-slide-image"><img src="${escapeHtml(img(source))}" alt="${escapeHtml(itemName || choiceName || offer.title)}" loading="${index ? "lazy" : "eager"}" draggable="false"><span class="offer-slide-image-fallback" aria-hidden="true" hidden>✦</span></div>${
+                      imageIndex < imageSources.length - 1
+                        ? '<span class="offer-slide-plus" aria-hidden="true">+</span>'
+                        : ""
+                    }`;
+                  })
+                  .join("");
+                const dayAvailable =
+                  !ENFORCE_OFFER_DAY || new Date().getDay() === offer.validDay;
+                const validDay = EVENT_DAYS.find(
+                  ({ day }) => day === offer.validDay,
+                );
+                const validDayName =
+                  offer.validDay === 1
+                    ? "الاثنين"
+                    : validDay
+                      ? validDay.name
+                      : "الاثنين";
+                const buttonText = dayAvailable
+                  ? offer.buttonText || "أضف العرض للسلة"
+                  : `العرض ده متاح يوم ${validDayName} فقط`;
+                const priceState = bundleOfferPriceState(offer, [], 0);
+                const choicesMarkup = offer.choices
+                  ? `<fieldset class="offer-slide-selection offer-slide-choices"><legend>${escapeHtml(offer.choices.label || "اختار المنتجات")}</legend><div class="offer-selection-buttons">${offer.choiceOptions
+                      .map(
+                        (choice, choiceIndex) =>
+                          `<button class="offer-selection-chip" type="button" data-choice-offer="${escapeHtml(offer.id)}" data-choice-index="${choiceIndex}" aria-pressed="false">${escapeHtml(choice.label)}</button>`,
+                      )
+                      .join(
+                        "",
+                      )}</div><small data-choice-summary="${escapeHtml(offer.id)}">اختار ${offer.choicePick}</small></fieldset>`
+                  : "";
+                const sizesMarkup = offer.sizeOptions.length
+                  ? `<fieldset class="offer-slide-selection offer-slide-sizes"><legend>اختار الحجم</legend><div class="offer-selection-buttons">${offer.sizeOptions
+                      .map(
+                        (option, optionIndex) =>
+                          `<button class="offer-selection-chip" type="button" data-size-offer="${escapeHtml(offer.id)}" data-size-index="${optionIndex}" aria-pressed="${optionIndex === 0}">${escapeHtml(option.label)}</button>`,
+                      )
+                      .join("")}</div></fieldset>`
+                  : "";
+                const disabled = !dayAvailable || Boolean(offer.choices);
+                return `<article class="offer-slide" dir="rtl" data-offer-slide="${escapeHtml(offer.id)}" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${offers.length}">
                   <div class="offer-slide-content">
                     <span class="offer-slide-badge" data-offer-badge>${priceState.discount > 0 ? `وفّر ${priceState.discount} جنيه` : "عرض"}</span>
                     <h3>${escapeHtml(offer.title)}</h3>
                     <p class="offer-slide-description">${escapeHtml(offer.description)}</p>
                     ${choicesMarkup}${sizesMarkup}
                     <ul class="offer-slide-items">${offer.items
-            .map(
-              ({ product, qty }) =>
-                `<li><span>${escapeHtml(product.name)}</span><b>× ${qty}</b></li>`,
-            )
-            .join("")}${offer.choices ? `<li data-choice-summary-row><span>${escapeHtml(offer.choices.label || "الاختيار")}: لم يتم الاختيار</span></li>` : ""}</ul>
+                      .map(
+                        ({ product, qty }) =>
+                          `<li><span>${escapeHtml(product.name)}</span><b>× ${qty}</b></li>`,
+                      )
+                      .join(
+                        "",
+                      )}${offer.choices ? `<li data-choice-summary-row><span>${escapeHtml(offer.choices.label || "الاختيار")}: لم يتم الاختيار</span></li>` : ""}</ul>
                     ${offer.endsAt && formatOfferEndTime(offer.endsAt) ? `<p class="offer-slide-expiry">العروض لحد الساعة ${formatOfferEndTime(offer.endsAt)}</p>` : ""}
                     <div class="offer-slide-prices">
                       <del data-offer-original ${priceState.discount > 0 ? "" : "hidden"}>${priceState.originalPrice} جنيه</del>
@@ -1112,23 +1104,25 @@ function bundleOfferSliderMarkup(offers) {
                   </div>
                   <div class="offer-slide-media" role="group" aria-label="صور المنتجات">${images}</div>
                 </article>`;
-      })
-      .join("")}
+              })
+              .join("")}
           </div>
-          ${offers.length > 1
-      ? '<button class="offer-slider-arrow offer-slider-prev" type="button" data-offer-prev aria-label="العرض السابق">→</button><button class="offer-slider-arrow offer-slider-next" type="button" data-offer-next aria-label="العرض التالي">←</button>'
-      : ""
-    }
+          ${
+            offers.length > 1
+              ? '<button class="offer-slider-arrow offer-slider-prev" type="button" data-offer-prev aria-label="العرض السابق">→</button><button class="offer-slider-arrow offer-slider-next" type="button" data-offer-next aria-label="العرض التالي">←</button>'
+              : ""
+          }
         </div>
-        ${offers.length > 1
-      ? `<div class="offer-slider-dots" role="group" aria-label="اختيار العرض">${offers
-        .map(
-          (_, index) =>
-            `<button type="button" data-offer-dot="${index}" aria-label="العرض ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
-        )
-        .join("")}</div>`
-      : ""
-    }
+        ${
+          offers.length > 1
+            ? `<div class="offer-slider-dots" role="group" aria-label="اختيار العرض">${offers
+                .map(
+                  (_, index) =>
+                    `<button type="button" data-offer-dot="${index}" aria-label="العرض ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
+                )
+                .join("")}</div>`
+            : ""
+        }
       </div>`
     : '<p class="events-empty offer-slider-empty">العروض الجديدة لسه بتتحضر، تابعونا قريبًا ✨</p>';
   return `<section class="monday-offers" aria-labelledby="monday-offers-title"><div class="monday-offers-heading"><span class="offers-kicker">عروض طول اليوم</span><h3 id="monday-offers-title">عروض الاثنين</h3><p>اختيارات مميزة بسعر باقة أوفر.</p></div>${slider}</section>`;
@@ -1154,9 +1148,12 @@ function eventTimeLabel(event) {
     ? "طول اليوم"
     : `${formatEventTime(event.startTime)} - ${formatEventTime(event.endTime)}`;
 }
-function eventStatus(event) {
+const eventDayName = (day) =>
+  (EVENT_DAYS.find((item) => item.day === day) || {}).name || "";
+function eventStatus(event, now = new Date()) {
+  if (event.day !== now.getDay())
+    return { key: "upcoming", label: `يوم ${eventDayName(event.day)}` };
   if (event.allDay) return { key: "running", label: "شغال دلوقتي" };
-  const now = new Date();
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
   if (currentMinutes >= event.endMinutes)
     return { key: "finished", label: "خلص" };
@@ -1166,15 +1163,12 @@ function eventStatus(event) {
 }
 function initBundleOfferSlider(container, offers) {
   const slider = container.querySelector("[data-offer-slider]");
-  if (!slider) return () => { };
+  if (!slider) return () => {};
   const track = slider.querySelector(".offer-slider-track");
   const slides = Array.from(track.querySelectorAll(".offer-slide"));
   const dots = Array.from(slider.querySelectorAll("[data-offer-dot]"));
   const selections = new Map(
-    offers.map((offer) => [
-      offer.id,
-      { choiceIndexes: [], sizeIndex: 0 },
-    ]),
+    offers.map((offer) => [offer.id, { choiceIndexes: [], sizeIndex: 0 }]),
   );
   let currentIndex = 0;
   let pointerStartX = null;
@@ -1229,24 +1223,17 @@ function initBundleOfferSlider(container, offers) {
     original.hidden = priceState.discount <= 0;
     original.textContent = `${priceState.originalPrice} جنيه`;
     slide.querySelector("[data-offer-badge]").textContent =
-      priceState.discount > 0
-        ? `وفّر ${priceState.discount} جنيه`
-        : "عرض";
+      priceState.discount > 0 ? `وفّر ${priceState.discount} جنيه` : "عرض";
     const button = slide.querySelector("[data-offer-add]");
     const dayAvailable =
       !ENFORCE_OFFER_DAY || new Date().getDay() === offer.validDay;
     const choiceComplete =
-      !offer.choices ||
-      selection.choiceIndexes.length === offer.choicePick;
+      !offer.choices || selection.choiceIndexes.length === offer.choicePick;
     button.disabled = !dayAvailable || !choiceComplete;
     if (!dayAvailable) {
       const validDay = EVENT_DAYS.find(({ day }) => day === offer.validDay);
       const validDayName =
-        offer.validDay === 1
-          ? "الاثنين"
-          : validDay
-            ? validDay.name
-            : "الاثنين";
+        offer.validDay === 1 ? "الاثنين" : validDay ? validDay.name : "الاثنين";
       button.textContent = `العرض ده متاح يوم ${validDayName} فقط`;
     } else {
       button.textContent = offer.buttonText || "أضف العرض للسلة";
@@ -1264,10 +1251,7 @@ function initBundleOfferSlider(container, offers) {
       slide.inert = slideIndex !== currentIndex;
     });
     dots.forEach((dot, dotIndex) => {
-      dot.setAttribute(
-        "aria-current",
-        String(dotIndex === currentIndex),
-      );
+      dot.setAttribute("aria-current", String(dotIndex === currentIndex));
     });
   };
   offers.forEach(updateOffer);
@@ -1315,10 +1299,7 @@ function initBundleOfferSlider(container, offers) {
       )
         return;
       const selection = selections.get(offer.id);
-      if (
-        offer.choices &&
-        selection.choiceIndexes.length !== offer.choicePick
-      )
+      if (offer.choices && selection.choiceIndexes.length !== offer.choicePick)
         return;
       const selectedChoices = selection.choiceIndexes.map(
         (choiceIndex) => offer.choiceOptions[choiceIndex],
@@ -1412,7 +1393,10 @@ function initBundleOfferSlider(container, offers) {
     const distanceX = event.clientX - pointerStartX;
     const distanceY = event.clientY - pointerStartY;
     if (!dragging) {
-      if (Math.abs(distanceX) < 45 || Math.abs(distanceX) <= Math.abs(distanceY))
+      if (
+        Math.abs(distanceX) < 45 ||
+        Math.abs(distanceX) <= Math.abs(distanceY)
+      )
         return;
       dragging = true;
       slider.classList.add("is-dragging");
@@ -1452,9 +1436,9 @@ function initBundleOfferSlider(container, offers) {
     (event) => {
       if (!event.target.matches(".offer-slide-image img")) return;
       event.target.hidden = true;
-      event.target.parentElement
-        .querySelector(".offer-slide-image-fallback")
-        .hidden = false;
+      event.target.parentElement.querySelector(
+        ".offer-slide-image-fallback",
+      ).hidden = false;
     },
     true,
   );
@@ -1465,28 +1449,135 @@ function initBundleOfferSlider(container, offers) {
     autoplay = window.setInterval(() => showSlide(currentIndex + 1), 5000);
   return stopAutoplay;
 }
+const movieBookingEnabled = () =>
+  typeof MOVIE_BOOKING !== "undefined" && MOVIE_BOOKING.enabled !== false;
+const movieBookingPrice = (event) => {
+  const price = Number(
+    event && event.bookingPrice !== undefined
+      ? event.bookingPrice
+      : typeof MOVIE_BOOKING !== "undefined"
+        ? MOVIE_BOOKING.price
+        : 0,
+  );
+  return Number.isFinite(price) && price >= 0 ? price : 0;
+};
+function movieBookingBarMarkup(event, status) {
+  if (!movieBookingEnabled() || event.bookable === false) return "";
+  const closed = status.key === "finished" && event.day === new Date().getDay();
+  return `<div class="movie-slide-book"><div class="movie-book-info"><b>حجز مقعدك</b><span>${movieBookingPrice(event)} جنيه للفرد</span></div><button class="btn movie-book-btn" type="button" data-movie-book="${escapeHtml(event.id)}" ${closed ? "disabled" : ""}>${closed ? "الفيلم خلص" : "احجز الآن"}</button></div>`;
+}
+function initMovieBooking() {
+  if (!movieBookingEnabled()) return;
+  const modal = document.createElement("div");
+  modal.className = "movie-book-modal";
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `<div class="movie-book-backdrop" data-book-close></div><section class="movie-book-panel" role="dialog" aria-modal="true" aria-labelledby="movie-book-title" tabindex="-1"><button class="movie-book-close" type="button" data-book-close aria-label="إغلاق">×</button><span class="offers-kicker">حجز موفي نايت</span><h2 id="movie-book-title"></h2><p class="movie-book-when"></p><label for="book-name">الاسم</label><input id="book-name" placeholder="الاسم" autocomplete="name"><label for="book-phone">رقم الموبايل</label><input id="book-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"><div class="movie-book-seats"><span>عدد الأفراد</span><div class="q"><button type="button" data-book-seats="-1" aria-label="تقليل العدد">−</button><b id="book-seats">1</b><button type="button" data-book-seats="1" aria-label="زيادة العدد">+</button></div></div><div class="movie-book-total"><span>إجمالي الحجز</span><strong id="book-total"></strong></div><button class="btn movie-book-confirm" type="button" data-book-confirm>تأكيد الحجز عبر واتساب</button></section>`;
+  document.body.append(modal);
+  const MAX_SEATS = 10;
+  let movie = null;
+  let seats = 1;
+  let opener = null;
+  const q = (selector) => modal.querySelector(selector);
+  const dayNameOf = (event) =>
+    (EVENT_DAYS.find(({ day }) => day === event.day) || {}).name || "";
+  const render = () => {
+    q("#book-seats").textContent = seats;
+    q("#book-total").textContent = `${movieBookingPrice(movie) * seats} ج.م`;
+  };
+  const close = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("product-modal-open");
+    if (opener && opener.isConnected) opener.focus();
+    movie = null;
+  };
+  const open = (event, trigger) => {
+    movie = event;
+    opener = trigger;
+    seats = 1;
+    q("#movie-book-title").textContent = event.title;
+    q(".movie-book-when").textContent =
+      `${dayNameOf(event)} · ${eventTimeLabel(event)} · ${movieBookingPrice(event)} جنيه للفرد`;
+    render();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("product-modal-open");
+    q("#book-name").focus();
+  };
+  const normalizePhone = (value) =>
+    value
+      .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+      .replace(/[\s-]/g, "");
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-movie-book]");
+    if (!trigger || trigger.disabled) return;
+    const found = EVENTS.find((item) => item.id === trigger.dataset.movieBook);
+    if (found) open(found, trigger);
+  });
+  modal.addEventListener("click", (event) => {
+    if (event.target.closest("[data-book-close]")) return close();
+    const step = event.target.closest("[data-book-seats]");
+    if (step) {
+      seats = Math.min(
+        MAX_SEATS,
+        Math.max(1, seats + Number(step.dataset.bookSeats)),
+      );
+      return render();
+    }
+    if (!event.target.closest("[data-book-confirm]") || !movie) return;
+    const name = q("#book-name").value.trim();
+    const phone = normalizePhone(q("#book-phone").value);
+    if (!name) return toast("اكتب الاسم");
+    if (!/^01[0125]\d{8}$/.test(phone)) return toast("اكتب رقم موبايل صحيح");
+    const price = movieBookingPrice(movie);
+    const lines = [
+      "*حجز موفي نايت - Queen*",
+      `الفيلم: ${movie.title}`,
+      `اليوم: ${dayNameOf(movie)}`,
+      `الميعاد: ${eventTimeLabel(movie)}`,
+      `الاسم: ${name}`,
+      `الموبايل: ${phone}`,
+      `عدد الأفراد: ${seats}`,
+      `سعر الحجز للفرد: ${price} ج.م`,
+      `*إجمالي الحجز: ${price * seats} ج.م*`,
+    ];
+    const win = window.open(
+      `https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`,
+      "_blank",
+    );
+    if (!win)
+      return toast("تعذر فتح واتساب. اسمح بالنوافذ المنبثقة ثم أعد المحاولة");
+    close();
+    toast("تم تجهيز رسالة الحجز ✓");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) close();
+  });
+}
 function movieNightSliderMarkup(movies) {
   if (!movies.length) return "";
-  return `<section class="movie-night" aria-labelledby="movie-night-title"><div class="movie-night-heading"><span class="offers-kicker">ليلة أفلام</span><h3 id="movie-night-title">موفي نايت</h3><p>اعرف حالة كل فيلم حسب الساعة الحالية.</p></div><div class="movie-slider" data-movie-slider tabindex="0" role="region" aria-label="موفي نايت"><div class="movie-slider-viewport"><div class="movie-slider-track" dir="ltr">${movies
+  return `<section class="movie-night" aria-labelledby="movie-night-title"><div class="movie-night-heading"><span class="offers-kicker">ليلة أفلام</span><h3 id="movie-night-title">موفي نايت</h3><p>اعرف حالة كل فيلم حسب الساعة الحالية.</p>${movieBookingEnabled() ? `<span class="movie-book-price">🎟️ الحجز بـ ${movieBookingPrice()} جنيه للفرد</span>` : ""}</div><div class="movie-slider" data-movie-slider tabindex="0" role="region" aria-label="موفي نايت"><div class="movie-slider-viewport"><div class="movie-slider-track" dir="ltr">${movies
     .map((event, index) => {
       const image = event.image
         ? `<img src="${escapeHtml(encodeURI(event.image))}" alt="${escapeHtml(event.title)}" loading="${index ? "lazy" : "eager"}" draggable="false">`
         : `<span class="movie-slide-fallback" aria-hidden="true">${escapeHtml(event.icon || "🎬")}</span>`;
       const status = eventStatus(event);
-      return `<article class="movie-slide" dir="rtl" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${movies.length}" data-movie-status="${status.key}" data-start="${event.startMinutes}" data-end="${event.endMinutes}"><div class="movie-slide-frame">${image}<div class="movie-slide-caption"><div><h3>${escapeHtml(event.title)}</h3><time>${eventTimeLabel(event)}</time></div><span class="movie-status movie-status-${status.key}">${status.label}</span></div></div></article>`;
+      return `<article class="movie-slide" dir="rtl" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${movies.length}" data-movie-id="${escapeHtml(event.id)}" data-day="${event.day}" data-movie-status="${status.key}" data-start="${event.startMinutes}" data-end="${event.endMinutes}"><div class="movie-slide-frame">${image}<div class="movie-slide-caption"><div><h3>${escapeHtml(event.title)}</h3><time>${eventTimeLabel(event)}</time></div><span class="movie-status movie-status-${status.key}">${status.label}</span></div></div>${movieBookingBarMarkup(event, status)}</article>`;
     })
-    .join("")}</div>${movies.length > 1
+    .join("")}</div>${
+    movies.length > 1
       ? '<button class="movie-slider-arrow movie-slider-prev" type="button" data-movie-prev aria-label="الفيلم السابق">→</button><button class="movie-slider-arrow movie-slider-next" type="button" data-movie-next aria-label="الفيلم التالي">←</button>'
       : ""
-    }</div>${movies.length > 1
+  }</div>${
+    movies.length > 1
       ? `<div class="movie-slider-dots" role="group" aria-label="اختيار الفيلم">${movies
-        .map(
-          (_, index) =>
-            `<button type="button" data-movie-dot="${index}" aria-label="الفيلم ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
-        )
-        .join("")}</div>`
+          .map(
+            (_, index) =>
+              `<button type="button" data-movie-dot="${index}" aria-label="الفيلم ${index + 1}" aria-current="${index === 0 ? "true" : "false"}"></button>`,
+          )
+          .join("")}</div>`
       : ""
-    }</div></section>`;
+  }</div></section>`;
 }
 function initMovieNightSlider(container) {
   const slider = container.querySelector("[data-movie-slider]");
@@ -1503,26 +1594,30 @@ function initMovieNightSlider(container) {
   let autoplay;
   const updateStatuses = () => {
     const now = new Date();
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
     let preferredIndex = -1;
     slides.forEach((slide, index) => {
-      const start = Number(slide.dataset.start);
-      const end = Number(slide.dataset.end);
-      let key = "upcoming";
-      let label = "لسه هيبدأ";
-      if (currentMinutes >= end) {
-        key = "finished";
-        label = "خلص";
-      } else if (currentMinutes >= start) {
-        key = "running";
-        label = "شغال دلوقتي";
+      const status = eventStatus(
+        {
+          day: Number(slide.dataset.day),
+          startMinutes: Number(slide.dataset.start),
+          endMinutes: Number(slide.dataset.end),
+        },
+        now,
+      );
+      const isToday = Number(slide.dataset.day) === now.getDay();
+      if (isToday && status.key === "running") preferredIndex = index;
+      else if (isToday && status.key === "upcoming" && preferredIndex < 0)
         preferredIndex = index;
-      } else if (preferredIndex < 0) {
-        preferredIndex = index;
+      slide.dataset.movieStatus = status.key;
+      const badge = slide.querySelector(".movie-status");
+      badge.className = `movie-status movie-status-${status.key}`;
+      badge.textContent = status.label;
+      const bookButton = slide.querySelector("[data-movie-book]");
+      if (bookButton) {
+        const closed = status.key === "finished";
+        bookButton.disabled = closed;
+        bookButton.textContent = closed ? "الفيلم خلص" : "احجز الآن";
       }
-      slide.dataset.movieStatus = key;
-      slide.querySelector(".movie-status").className = `movie-status movie-status-${key}`;
-      slide.querySelector(".movie-status").textContent = label;
     });
     if (preferredIndex >= 0) showSlide(preferredIndex);
   };
@@ -1557,7 +1652,10 @@ function initMovieNightSlider(container) {
     const distanceX = event.clientX - pointerStartX;
     const distanceY = event.clientY - pointerStartY;
     if (!dragging) {
-      if (Math.abs(distanceX) < 45 || Math.abs(distanceX) <= Math.abs(distanceY))
+      if (
+        Math.abs(distanceX) < 45 ||
+        Math.abs(distanceX) <= Math.abs(distanceY)
+      )
         return;
       dragging = true;
       slider.classList.add("is-dragging");
@@ -1650,13 +1748,11 @@ function eventsSectionMarkup() {
     .sort((a, b) => a.startMinutes - b.startMinutes);
   const todaySection = todayEvents.length
     ? `<section class="events-today" aria-labelledby="events-today-title"><h3 id="events-today-title">إيفينتات النهارده</h3><ul>${todayEvents
-      .map(
-        (event) => {
+        .map((event) => {
           const status = eventStatus(event);
           return `<li><span>${escapeHtml(event.icon || "✨")} ${escapeHtml(event.title)}</span><div class="events-today-meta"><time>${eventTimeLabel(event)}</time><span class="event-status event-status-${status.key}">${status.label}</span></div></li>`;
-        },
-      )
-      .join("")}</ul></section>`
+        })
+        .join("")}</ul></section>`
     : "";
   const tabs = EVENT_DAYS.map(({ day, name }) => {
     const count = events.filter((event) => event.day === day).length;
@@ -1670,13 +1766,13 @@ function initEventTabs(container, bundleOffers) {
   const events = activeEvents();
   const today = new Date().getDay();
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-  const hasMondayTab = tabs.some(
-    (tab) => Number(tab.dataset.eventDay) === 1,
-  );
-  let stopOfferAutoplay = () => { };
-  let stopMovieAutoplay = () => { };
+  const hasMondayTab = tabs.some((tab) => Number(tab.dataset.eventDay) === 1);
+  let stopOfferAutoplay = () => {};
+  let stopMovieAutoplay = () => {};
   const renderDay = (day, focusTab = false) => {
-    const selectedTab = tabs.find((tab) => Number(tab.dataset.eventDay) === day);
+    const selectedTab = tabs.find(
+      (tab) => Number(tab.dataset.eventDay) === day,
+    );
     if (!selectedTab) return;
     stopOfferAutoplay();
     stopMovieAutoplay();
@@ -1693,14 +1789,14 @@ function initEventTabs(container, bundleOffers) {
     const otherEvents = dayEvents.filter((event) => event.tag !== "موفي نايت");
     const eventMarkup = otherEvents.length
       ? `<div class="events-grid">${otherEvents
-        .map(
-          (event, index) =>
-            `<article class="event-card" style="animation-delay:${index * 0.06}s"><div class="event-icon">${event.image ? `<img src="${escapeHtml(encodeURI(event.image))}" alt="${escapeHtml(event.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml(event.icon || "✨")}</span>`}</div><div class="event-content"><div class="event-card-heading"><h3>${escapeHtml(event.title)}</h3>${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ""}</div><p>${escapeHtml(event.description)}</p><time>${eventTimeLabel(event)}</time></div></article>`,
-        )
-        .join("")}</div>`
+          .map(
+            (event, index) =>
+              `<article class="event-card" style="animation-delay:${index * 0.06}s"><div class="event-icon">${event.image ? `<img src="${escapeHtml(encodeURI(event.image))}" alt="${escapeHtml(event.title)}" loading="lazy">` : `<span aria-hidden="true">${escapeHtml(event.icon || "✨")}</span>`}</div><div class="event-content"><div class="event-card-heading"><h3>${escapeHtml(event.title)}</h3>${event.tag ? `<span class="event-tag">${escapeHtml(event.tag)}</span>` : ""}</div><p>${escapeHtml(event.description)}</p><time>${eventTimeLabel(event)}</time></div></article>`,
+          )
+          .join("")}</div>`
       : movieEvents.length
         ? ""
-        : '<p class="events-empty">مفيش فعاليات النهارده</p>';
+        : `<p class="events-empty">${day === today ? "مفيش فعاليات النهارده" : `مفيش فعاليات يوم ${eventDayName(day)}`}</p>`;
     panel.innerHTML = `${day === 1 ? bundleOfferSliderMarkup(bundleOffers) : ""}${movieNightSliderMarkup(movieEvents)}${eventMarkup}`;
     if (day === 1)
       stopOfferAutoplay = initBundleOfferSlider(panel, bundleOffers);
@@ -1739,11 +1835,11 @@ function cart() {
     const c = get();
     $("#items").innerHTML = c.length
       ? c
-        .map(
-          (x, i) =>
-            `<div class="ci"><img src="${escapeHtml(img(x.img))}" alt="${escapeHtml(x.name)}"><div><b>${escapeHtml(x.name)}</b><br><small>${x.price} ج.م</small>${x.variantLabel ? `<small class="cart-bundle-details">${escapeHtml(x.variantLabel)}</small>` : ""}${x.bundleSize ? `<small class="cart-bundle-details">الحجم: ${escapeHtml(x.bundleSize)}</small>` : ""}${Array.isArray(x.bundleItems) && x.bundleItems.length ? `<small class="cart-bundle-details">يشمل: ${x.bundleItems.map((item) => `${escapeHtml(item.name)} × ${item.qty}`).join("، ")}</small>` : ""}<label class="cart-note-label" for="cart-note-${i}">ملاحظة المنتج</label><input class="cart-note" id="cart-note-${i}" data-note-index="${i}" value="${escapeHtml(x.note || "")}" placeholder="أضف ملاحظة للمنتج"></div><div class="q"><button data-i="${i}" data-a="-" aria-label="تقليل الكمية">−</button><b>${x.qty}</b><button data-i="${i}" data-a="+" aria-label="زيادة الكمية">+</button></div><button class="x" data-i="${i}" data-a="x" aria-label="إزالة ${escapeHtml(x.name)}">✕</button></div>`,
-        )
-        .join("")
+          .map(
+            (x, i) =>
+              `<div class="ci"><img src="${escapeHtml(img(x.img))}" alt="${escapeHtml(x.name)}"><div><b>${escapeHtml(x.name)}</b><br><small>${x.price} ج.م</small>${x.variantLabel ? `<small class="cart-bundle-details">${escapeHtml(x.variantLabel)}</small>` : ""}${x.bundleSize ? `<small class="cart-bundle-details">الحجم: ${escapeHtml(x.bundleSize)}</small>` : ""}${Array.isArray(x.bundleItems) && x.bundleItems.length ? `<small class="cart-bundle-details">يشمل: ${x.bundleItems.map((item) => `${escapeHtml(item.name)} × ${item.qty}`).join("، ")}</small>` : ""}<label class="cart-note-label" for="cart-note-${i}">ملاحظة المنتج</label><input class="cart-note" id="cart-note-${i}" data-note-index="${i}" value="${escapeHtml(x.note || "")}" placeholder="أضف ملاحظة للمنتج"></div><div class="q"><button data-i="${i}" data-a="-" aria-label="تقليل الكمية">−</button><b>${x.qty}</b><button data-i="${i}" data-a="+" aria-label="زيادة الكمية">+</button></div><button class="x" data-i="${i}" data-a="x" aria-label="إزالة ${escapeHtml(x.name)}">✕</button></div>`,
+          )
+          .join("")
       : "<p>السلة فارغة. <a href='restaurant.html' style='color:var(--g)'>تصفح المطعم</a></p>";
     $("#sum").innerHTML = c.length
       ? `<div class="tot"><span>الإجمالي</span><span>${c.reduce((a, x) => a + x.price * x.qty, 0)} ج.م</span></div>`
@@ -1803,10 +1899,10 @@ function cart() {
         mode == "dine-in"
           ? [`نوع الطلب: صالة`, `رقم الطاولة: ${tableNumber}`]
           : [
-            `نوع الطلب: تيك أواي`,
-            `طريقة الاستلام: ${takeawayType == "delivery" ? "توصيل" : "استلام من المكان"}`,
-            ...(takeawayType == "delivery" ? [`العنوان: ${address}`] : []),
-          ],
+              `نوع الطلب: تيك أواي`,
+              `طريقة الاستلام: ${takeawayType == "delivery" ? "توصيل" : "استلام من المكان"}`,
+              ...(takeawayType == "delivery" ? [`العنوان: ${address}`] : []),
+            ],
       L = [
         "*طلب جديد من Queen*",
         `الاسم: ${n}`,
@@ -1825,10 +1921,8 @@ function cart() {
           L.push(
             `- ${x.name} × ${x.qty} = ${x.price * x.qty} ج.م${x.note ? " (" + x.note + ")" : ""}`,
           );
-          if (x.variantLabel)
-            L.push(`  ${x.variantLabel}`);
-          if (x.bundleSize)
-            L.push(`  الحجم: ${x.bundleSize}`);
+          if (x.variantLabel) L.push(`  ${x.variantLabel}`);
+          if (x.bundleSize) L.push(`  الحجم: ${x.bundleSize}`);
           if (Array.isArray(x.bundleItems) && x.bundleItems.length)
             L.push(
               `  محتويات العرض: ${x.bundleItems.map((item) => `${item.name} × ${item.qty}`).join("، ")}`,
@@ -1924,8 +2018,7 @@ if (P == "cart") cart();
 if (P == "restaurant" || P == "cafe" || P == "offers") {
   const categories = QUEEN_CATEGORIES,
     products = QUEEN_PRODUCTS,
-    offerList =
-      typeof QUEEN_OFFERS === "undefined" ? [] : QUEEN_OFFERS;
+    offerList = typeof QUEEN_OFFERS === "undefined" ? [] : QUEEN_OFFERS;
   if (
     !Array.isArray(categories) ||
     !Array.isArray(products) ||
@@ -1956,3 +2049,4 @@ if (P == "restaurant" || P == "cafe" || P == "offers") {
   }
 }
 if (P == "restaurant" || P == "cafe") initParticleBackground();
+if (P == "offers") initMovieBooking();
