@@ -406,12 +406,17 @@ const toast = (t) => {
 if (P !== "home") {
   document.body.insertAdjacentHTML(
     "afterbegin",
-    `<nav class="nav"><div class="nav-links"><a href="restaurant.html" class="${P == "restaurant" ? "on" : ""}">المطعم</a><a href="cafe.html" class="${P == "cafe" ? "on" : ""}">الكافيه</a><a href="offers.html" class="${P == "offers" ? "on" : ""}">الفعاليات</a></div><a class="logo" href="index.html" aria-label="الصفحة الرئيسية"><img src="img/logo.jpeg" alt="Queen"></a><div class="nav-actions"><a class="cart-link ${P == "cart" ? "on" : ""}" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>السلة</span><span class="bdg">0</span></a></div></nav>`,
+    `<nav class="nav"><div class="nav-links"><a href="restaurant.html" class="${P == "restaurant" ? "on" : ""}">المطعم</a><a href="cafe.html" class="${P == "cafe" ? "on" : ""}">الكافيه</a><a href="offers.html" class="${P == "offers" ? "on" : ""}">العروض والفعاليات</a></div><a class="logo" href="index.html" aria-label="الصفحة الرئيسية"><img src="img/logo.jpeg" alt="Queen"></a><div class="nav-actions"><a class="cart-link ${P == "cart" ? "on" : ""}" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>السلة</span><span class="bdg">0</span></a></div></nav>`,
   );
   document.body.insertAdjacentHTML(
     "beforeend",
     `<footer class="site-footer">
       <div class="footer-shell">
+        <div class="footer-slogan">
+          <span class="footer-slogan-orn" aria-hidden="true"><i></i><b>✦</b><i></i></span>
+          <p class="footer-slogan-ar">بيتك التاني مستنيك</p>
+          <p class="footer-slogan-en" lang="en" dir="ltr">Your second home is waiting for you.</p>
+        </div>
         <div class="footer-main">
           <section class="footer-brand">
             <a class="footer-wordmark" href="index.html">QUEEN<span>✦</span></a>
@@ -1449,120 +1454,15 @@ function initBundleOfferSlider(container, offers) {
     autoplay = window.setInterval(() => showSlide(currentIndex + 1), 5000);
   return stopAutoplay;
 }
-const movieBookingEnabled = () =>
-  typeof MOVIE_BOOKING !== "undefined" && MOVIE_BOOKING.enabled !== false;
-const movieBookingPrice = (event) => {
-  const price = Number(
-    event && event.bookingPrice !== undefined
-      ? event.bookingPrice
-      : typeof MOVIE_BOOKING !== "undefined"
-        ? MOVIE_BOOKING.price
-        : 0,
-  );
-  return Number.isFinite(price) && price >= 0 ? price : 0;
-};
-function movieBookingBarMarkup(event, status) {
-  if (!movieBookingEnabled() || event.bookable === false) return "";
-  const closed = status.key === "finished" && event.day === new Date().getDay();
-  return `<div class="movie-slide-book"><div class="movie-book-info"><b>حجز مقعدك</b><span>${movieBookingPrice(event)} جنيه للفرد</span></div><button class="btn movie-book-btn" type="button" data-movie-book="${escapeHtml(event.id)}" ${closed ? "disabled" : ""}>${closed ? "الفيلم خلص" : "احجز الآن"}</button></div>`;
-}
-function initMovieBooking() {
-  if (!movieBookingEnabled()) return;
-  const modal = document.createElement("div");
-  modal.className = "movie-book-modal";
-  modal.setAttribute("aria-hidden", "true");
-  modal.innerHTML = `<div class="movie-book-backdrop" data-book-close></div><section class="movie-book-panel" role="dialog" aria-modal="true" aria-labelledby="movie-book-title" tabindex="-1"><button class="movie-book-close" type="button" data-book-close aria-label="إغلاق">×</button><span class="offers-kicker">حجز موفي نايت</span><h2 id="movie-book-title"></h2><p class="movie-book-when"></p><label for="book-name">الاسم</label><input id="book-name" placeholder="الاسم" autocomplete="name"><label for="book-phone">رقم الموبايل</label><input id="book-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"><div class="movie-book-seats"><span>عدد الأفراد</span><div class="q"><button type="button" data-book-seats="-1" aria-label="تقليل العدد">−</button><b id="book-seats">1</b><button type="button" data-book-seats="1" aria-label="زيادة العدد">+</button></div></div><div class="movie-book-total"><span>إجمالي الحجز</span><strong id="book-total"></strong></div><button class="btn movie-book-confirm" type="button" data-book-confirm>تأكيد الحجز عبر واتساب</button></section>`;
-  document.body.append(modal);
-  const MAX_SEATS = 10;
-  let movie = null;
-  let seats = 1;
-  let opener = null;
-  const q = (selector) => modal.querySelector(selector);
-  const dayNameOf = (event) =>
-    (EVENT_DAYS.find(({ day }) => day === event.day) || {}).name || "";
-  const render = () => {
-    q("#book-seats").textContent = seats;
-    q("#book-total").textContent = `${movieBookingPrice(movie) * seats} ج.م`;
-  };
-  const close = () => {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("product-modal-open");
-    if (opener && opener.isConnected) opener.focus();
-    movie = null;
-  };
-  const open = (event, trigger) => {
-    movie = event;
-    opener = trigger;
-    seats = 1;
-    q("#movie-book-title").textContent = event.title;
-    q(".movie-book-when").textContent =
-      `${dayNameOf(event)} · ${eventTimeLabel(event)} · ${movieBookingPrice(event)} جنيه للفرد`;
-    render();
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("product-modal-open");
-    q("#book-name").focus();
-  };
-  const normalizePhone = (value) =>
-    value
-      .replace(/[٠-٩]/g, (digit) => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
-      .replace(/[\s-]/g, "");
-  document.addEventListener("click", (event) => {
-    const trigger = event.target.closest("[data-movie-book]");
-    if (!trigger || trigger.disabled) return;
-    const found = EVENTS.find((item) => item.id === trigger.dataset.movieBook);
-    if (found) open(found, trigger);
-  });
-  modal.addEventListener("click", (event) => {
-    if (event.target.closest("[data-book-close]")) return close();
-    const step = event.target.closest("[data-book-seats]");
-    if (step) {
-      seats = Math.min(
-        MAX_SEATS,
-        Math.max(1, seats + Number(step.dataset.bookSeats)),
-      );
-      return render();
-    }
-    if (!event.target.closest("[data-book-confirm]") || !movie) return;
-    const name = q("#book-name").value.trim();
-    const phone = normalizePhone(q("#book-phone").value);
-    if (!name) return toast("اكتب الاسم");
-    if (!/^01[0125]\d{8}$/.test(phone)) return toast("اكتب رقم موبايل صحيح");
-    const price = movieBookingPrice(movie);
-    const lines = [
-      "*حجز موفي نايت - Queen*",
-      `الفيلم: ${movie.title}`,
-      `اليوم: ${dayNameOf(movie)}`,
-      `الميعاد: ${eventTimeLabel(movie)}`,
-      `الاسم: ${name}`,
-      `الموبايل: ${phone}`,
-      `عدد الأفراد: ${seats}`,
-      `سعر الحجز للفرد: ${price} ج.م`,
-      `*إجمالي الحجز: ${price * seats} ج.م*`,
-    ];
-    const win = window.open(
-      `https://wa.me/${WA}?text=${encodeURIComponent(lines.join("\n"))}`,
-      "_blank",
-    );
-    if (!win)
-      return toast("تعذر فتح واتساب. اسمح بالنوافذ المنبثقة ثم أعد المحاولة");
-    close();
-    toast("تم تجهيز رسالة الحجز ✓");
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal.classList.contains("is-open")) close();
-  });
-}
 function movieNightSliderMarkup(movies) {
   if (!movies.length) return "";
-  return `<section class="movie-night" aria-labelledby="movie-night-title"><div class="movie-night-heading"><span class="offers-kicker">ليلة أفلام</span><h3 id="movie-night-title">موفي نايت</h3><p>اعرف حالة كل فيلم حسب الساعة الحالية.</p>${movieBookingEnabled() ? `<span class="movie-book-price">🎟️ الحجز بـ ${movieBookingPrice()} جنيه للفرد</span>` : ""}</div><div class="movie-slider" data-movie-slider tabindex="0" role="region" aria-label="موفي نايت"><div class="movie-slider-viewport"><div class="movie-slider-track" dir="ltr">${movies
+  return `<section class="movie-night" aria-labelledby="movie-night-title"><div class="movie-night-heading"><span class="offers-kicker">ليلة أفلام</span><h3 id="movie-night-title">موفي نايت</h3><p>اعرف حالة كل فيلم حسب الساعة الحالية.</p></div><div class="movie-slider" data-movie-slider tabindex="0" role="region" aria-label="موفي نايت"><div class="movie-slider-viewport"><div class="movie-slider-track" dir="ltr">${movies
     .map((event, index) => {
       const image = event.image
         ? `<img src="${escapeHtml(encodeURI(event.image))}" alt="${escapeHtml(event.title)}" loading="${index ? "lazy" : "eager"}" draggable="false">`
         : `<span class="movie-slide-fallback" aria-hidden="true">${escapeHtml(event.icon || "🎬")}</span>`;
       const status = eventStatus(event);
-      return `<article class="movie-slide" dir="rtl" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${movies.length}" data-movie-id="${escapeHtml(event.id)}" data-day="${event.day}" data-movie-status="${status.key}" data-start="${event.startMinutes}" data-end="${event.endMinutes}"><div class="movie-slide-frame">${image}<div class="movie-slide-caption"><div><h3>${escapeHtml(event.title)}</h3><time>${eventTimeLabel(event)}</time></div><span class="movie-status movie-status-${status.key}">${status.label}</span></div></div>${movieBookingBarMarkup(event, status)}</article>`;
+      return `<article class="movie-slide" dir="rtl" role="group" aria-roledescription="شريحة" aria-label="${index + 1} من ${movies.length}" data-day="${event.day}" data-movie-status="${status.key}" data-start="${event.startMinutes}" data-end="${event.endMinutes}"><div class="movie-slide-frame">${image}<div class="movie-slide-caption"><div><h3>${escapeHtml(event.title)}</h3><time>${eventTimeLabel(event)}</time></div><span class="movie-status movie-status-${status.key}">${status.label}</span></div></div></article>`;
     })
     .join("")}</div>${
     movies.length > 1
@@ -1612,12 +1512,6 @@ function initMovieNightSlider(container) {
       const badge = slide.querySelector(".movie-status");
       badge.className = `movie-status movie-status-${status.key}`;
       badge.textContent = status.label;
-      const bookButton = slide.querySelector("[data-movie-book]");
-      if (bookButton) {
-        const closed = status.key === "finished";
-        bookButton.disabled = closed;
-        bookButton.textContent = closed ? "الفيلم خلص" : "احجز الآن";
-      }
     });
     if (preferredIndex >= 0) showSlide(preferredIndex);
   };
@@ -2049,4 +1943,3 @@ if (P == "restaurant" || P == "cafe" || P == "offers") {
   }
 }
 if (P == "restaurant" || P == "cafe") initParticleBackground();
-if (P == "offers") initMovieBooking();
