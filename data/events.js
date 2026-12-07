@@ -19,7 +19,7 @@ const EVENTS = [
   {
     id: "movie-night-1",
     day: 2,
-    title: "Spider Man",
+    title: "سيكو سيكو",
     description: "",
     startTime: "17:00",
     endTime: "19:00",
@@ -31,7 +31,7 @@ const EVENTS = [
   {
     id: "movie-night-2",
     day: 2,
-    title: "مين يصدق",
+    title: "ريستارت",
     description: "",
     startTime: "19:20",
     endTime: "21:20",
@@ -43,7 +43,7 @@ const EVENTS = [
   {
     id: "movie-night-3",
     day: 2,
-    title: "Scream 7",
+    title: "SAW",
     description: "",
     startTime: "21:40",
     endTime: "23:40",

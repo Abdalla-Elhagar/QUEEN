@@ -1,5 +1,5 @@
-const WA = "201129352754";
-const INFO = "📍 العنوان هنا · 📞 01129352754 · 🕒 يوميًا 10 ص – 2 ص";
+const WA = "201555181896";
+const INFO = "📍 العنوان هنا · 📞 01555181896 · 🕒 يوميًا 10 ص – 2 ص";
 const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61593831756386",
   instagram: "https://www.instagram.com/queen_cafe_1",
