@@ -1,5 +1,6 @@
 const WA = "201555181896";
-const INFO = "📍 العنوان هنا · 📞 01555181896 · 🕒 يوميًا 10 ص – 2 ص";
+const INFO =
+  "📍 بسيون شارع 23 يوليو الكوبري البسيوني بجوار برج نور وامام فرع فوري واتصلات · 📞 01555181896 · 🕒 يوميًا 10 ص – 2 ص";
 const SOCIAL_LINKS = {
   facebook: "https://www.facebook.com/profile.php?id=61593831756386",
   instagram: "https://www.instagram.com/queen_cafe_1",
@@ -1795,7 +1796,11 @@ function cart() {
           : [
               `نوع الطلب: تيك أواي`,
               `طريقة الاستلام: ${takeawayType == "delivery" ? "توصيل" : "استلام من المكان"}`,
-              ...(takeawayType == "delivery" ? [`العنوان: ${address}`] : []),
+              ...(takeawayType == "delivery"
+                ? [
+                    `بسيون شارع 23 يوليو الكوبري البسيوني بجوار برج نور وامام فرع فوري واتصلات: ${address}`,
+                  ]
+                : []),
             ],
       L = [
         "*طلب جديد من Queen*",
