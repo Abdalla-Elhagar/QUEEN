@@ -19,7 +19,7 @@ const EVENTS = [
   {
     id: "movie-night-1",
     day: 2,
-    title: "سيكو سيكو",
+    title: "هوى سلطان",
     description: "",
     startTime: "17:00",
     endTime: "19:00",
@@ -31,7 +31,7 @@ const EVENTS = [
   {
     id: "movie-night-2",
     day: 2,
-    title: "ريستارت",
+    title: "ponette",
     description: "",
     startTime: "19:20",
     endTime: "21:20",
@@ -43,7 +43,7 @@ const EVENTS = [
   {
     id: "movie-night-3",
     day: 2,
-    title: "SAW",
+    title: "train to busan",
     description: "",
     startTime: "21:40",
     endTime: "23:40",
