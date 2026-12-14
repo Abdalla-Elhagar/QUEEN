@@ -4,16 +4,16 @@
 // مثال: { id: "open-mic", day: 4, title: "أوبن مايك", description: "ليلة مواهب وموسيقى", startTime: "20:00", endTime: "23:00", icon: "🎤", tag: "مجاني", active: true }
 const EVENTS = [
   // الاثنين: عروض طول اليوم
-  {
-    id: "monday-offers",
-    day: 1,
-    title: "عروض الاثنين",
-    description: "خصومات على منتجات الكافيه طول اليوم.",
-    allDay: true, // طول اليوم، مفيش وقت بداية ونهاية
-    icon: "🏷️",
-    tag: "عروض",
-    active: true,
-  },
+  // {
+  //   id: "monday-offers",
+  //   day: 1,
+  //   title: "عروض الاثنين",
+  //   description: "خصومات على منتجات الكافيه طول اليوم.",
+  //   allDay: true, // طول اليوم، مفيش وقت بداية ونهاية
+  //   icon: "🏷️",
+  //   tag: "عروض",
+  //   active: true,
+  // },
 
   // الثلاثاء: موفي نايت (٣ أفلام)
   {
