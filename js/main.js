@@ -1,4 +1,5 @@
 const WA = "201555181896";
+const WA_DELIVERY = "201110242825";
 const INFO =
   "📍 بسيون شارع 23 يوليو الكوبري البسيوني بجوار برج نور وامام فرع فوري واتصلات · 📞 01555181896 · 🕒 يوميًا 10 ص – 2 ص";
 const SOCIAL_LINKS = {
@@ -1831,8 +1832,10 @@ function cart() {
     });
     L.push("", `*الإجمالي: ${c.reduce((a, x) => a + x.price * x.qty, 0)} ج.م*`);
     if ($("#nt").value) L.push("ملاحظات: " + $("#nt").value);
+    const targetWa =
+      mode == "takeaway" && takeawayType == "delivery" ? WA_DELIVERY : WA;
     const whatsappWindow = window.open(
-      `https://wa.me/${WA}?text=${encodeURIComponent(L.join("\n"))}`,
+      `https://wa.me/${targetWa}?text=${encodeURIComponent(L.join("\n"))}`,
       "_blank",
     );
     if (!whatsappWindow)
